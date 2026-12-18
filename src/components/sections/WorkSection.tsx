@@ -20,6 +20,13 @@ const projects = [
     address: "stella-piercer-studio.netlify.app",
     style: "stella",
   },
+  {
+    name: "Ana Maciel",
+    description: "Body piercing com joalheria em titânio, em Porto Velho-RO",
+    url: "https://ana-maciel-piercer.netlify.app/",
+    address: "ana-maciel-piercer.netlify.app",
+    style: "ana",
+  },
 ];
 
 export function WorkSection() {
