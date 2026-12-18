@@ -1,23 +1,54 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { ContactSection } from "@/components/sections/ContactSection";
+import { DomainSection } from "@/components/sections/DomainSection";
+import { FaqSection } from "@/components/sections/FaqSection";
+import { HeroSection } from "@/components/sections/HeroSection";
+import { PricingSection } from "@/components/sections/PricingSection";
+import { ProcessSection } from "@/components/sections/ProcessSection";
+import { ServicesSection } from "@/components/sections/ServicesSection";
+import { WhySection } from "@/components/sections/WhySection";
+import { WorkSection } from "@/components/sections/WorkSection";
+
+const title = "Effigies Digital | Sites e landing pages para prestadores de serviço";
+const description =
+  "Sites, landing pages e identidade visual para prestadores de serviço que querem ser encontrados, passar confiança e receber contatos.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Header />
+      <main>
+        <HeroSection />
+        <WhySection />
+        <ServicesSection />
+        <ProcessSection />
+        <PricingSection />
+        <WorkSection />
+        <DomainSection />
+        <FaqSection />
+        <ContactSection />
+      </main>
+      <Footer />
+    </>
   );
 }

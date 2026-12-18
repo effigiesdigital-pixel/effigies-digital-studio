@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -21,10 +22,11 @@ use the editor.
   generated.
 - **AI gateway.** Keep model calls on Lovable's gateway, and keep
   `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
+- **Connectors.** Lovable provides native connectors. `list_connectors` lists
+  those available; `get_connector_setup_url` only returns the dashboard link.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+- The Effigies site is a one-page route composed from `src/components/sections`; shared brand and layout elements stay in their own component folders so each section remains independently editable.
+- Contact is intentionally browser-only through `src/lib/contact.ts`; keep the site free of backend, account, and database dependencies.
