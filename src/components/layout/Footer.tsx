@@ -7,6 +7,7 @@ const navigation = [
   { label: "Serviços", href: "#servicos" },
   { label: "Como funciona", href: "#como-funciona" },
   { label: "Trabalhos", href: "#trabalhos" },
+  { label: "Domínio", href: "#dominio-registro" },
   { label: "Dúvidas", href: "#duvidas" },
   { label: "Contato", href: "#contato" },
 ];

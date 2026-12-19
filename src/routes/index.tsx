@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ContactSection } from "@/components/sections/ContactSection";
+import { DomainRegistrationSection } from "@/components/sections/DomainRegistrationSection";
 import { DomainSection } from "@/components/sections/DomainSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { HeroSection } from "@/components/sections/HeroSection";
@@ -45,6 +46,7 @@ function Index() {
         <PricingSection />
         <WorkSection />
         <DomainSection />
+        <DomainRegistrationSection />
         <FaqSection />
         <ContactSection />
       </main>
