@@ -43,14 +43,17 @@ export function WorkSection() {
           description="Projetos reais, cada um com sua própria personalidade e uma experiência pensada para transformar visitas em conversas."
         />
 
-        <div className="mt-12 grid gap-7 lg:grid-cols-2">
+        <div className="mt-12 grid gap-7 md:grid-cols-2 xl:grid-cols-3">
           {projects.map((project, index) => (
-            <Reveal key={project.url} delay={index * 100}>
-              <article className="group overflow-hidden rounded-3xl border border-navy/10 bg-card shadow-soft transition-shadow duration-300 hover:shadow-lift">
+            <Reveal key={project.url} delay={index * 100} className="h-full">
+              <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-navy/10 bg-card shadow-soft transition-shadow duration-300 hover:shadow-lift">
                 <div
                   className={cn(
-                    "relative flex h-[350px] flex-col justify-between overflow-hidden p-7 sm:p-9",
-                    project.style === "josi" ? "bg-navy text-on-dark" : "bg-blue text-on-dark",
+                    "relative flex h-[350px] shrink-0 flex-col justify-between overflow-hidden p-7 sm:p-9 md:p-7",
+                    project.style === "josi" && "bg-navy text-on-dark",
+                    project.style === "stella" && "bg-blue text-on-dark",
+                    project.style === "ana" &&
+                      "bg-linear-to-br from-blue via-navy to-night text-on-dark",
                   )}
                 >
                   <div
@@ -72,15 +75,24 @@ export function WorkSection() {
                   </div>
 
                   <div className="relative my-auto py-8">
-                    {project.style === "josi" ? (
-                      <p className="font-display text-6xl font-normal tracking-[-0.05em] sm:text-7xl">
+                    {project.style === "josi" && (
+                      <p className="font-display text-5xl leading-[0.95] font-normal tracking-[-0.05em] sm:text-6xl md:text-[2.6rem] lg:text-5xl xl:text-[2.6rem] 2xl:text-[3rem]">
                         Josi <em className="text-sky">Piercer</em>
                       </p>
-                    ) : (
-                      <p className="font-display text-[3.4rem] leading-[0.9] font-normal tracking-[-0.05em] sm:text-7xl">
+                    )}
+                    {project.style === "stella" && (
+                      <p className="font-display text-5xl leading-[0.95] font-normal tracking-[-0.05em] sm:text-6xl md:text-[2.6rem] lg:text-5xl xl:text-[2.6rem] 2xl:text-[3rem]">
                         STELLA
                         <span className="mt-3 block font-sans text-xs font-medium tracking-[0.48em] text-sky">
                           PIERCER STUDIO
+                        </span>
+                      </p>
+                    )}
+                    {project.style === "ana" && (
+                      <p className="font-display text-5xl leading-[0.95] font-normal tracking-[-0.05em] sm:text-6xl md:text-[2.6rem] lg:text-5xl xl:text-[2.6rem] 2xl:text-[3rem]">
+                        Ana <em className="text-sky">Maciel</em>
+                        <span className="mt-4 block font-sans text-[0.62rem] font-medium tracking-[0.32em] text-sky">
+                          BODY PIERCING
                         </span>
                       </p>
                     )}
@@ -92,7 +104,7 @@ export function WorkSection() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-5 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+                <div className="flex flex-1 flex-col items-start gap-5 p-7 sm:flex-row sm:items-center sm:justify-between sm:p-8 md:flex-col md:items-start md:p-7">
                   <div>
                     <h3 className="text-2xl font-medium text-navy">{project.name}</h3>
                     <p className="mt-1.5 text-sm text-muted-foreground">{project.description}</p>
@@ -101,7 +113,10 @@ export function WorkSection() {
                     href={project.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={cn(buttonVariants({ variant: "outline", size: "sm" }), "shrink-0")}
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "sm" }),
+                      "mt-auto shrink-0 sm:mt-0 md:mt-auto",
+                    )}
                     aria-label={`Visitar site ${project.name} (abre em nova aba)`}
                   >
                     Visitar site
