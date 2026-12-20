@@ -166,6 +166,24 @@
   mask-image: linear-gradient(to bottom, transparent, black 35%, transparent);
 }
 
+.hero-ticker {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.hero-ticker-track {
+  animation: hero-ticker 20s linear infinite;
+}
+
+.hero-ticker:hover .hero-ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes hero-ticker {
+  to {
+    transform: translateX(-25%);
+  }
+}
+
 @keyframes mirror-float {
   0%,
   100% {
@@ -222,5 +240,9 @@
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .hero-ticker-track {
+    animation: none;
   }
 }

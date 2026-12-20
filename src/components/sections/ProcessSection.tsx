@@ -53,17 +53,19 @@ export function ProcessSection() {
           />
           <ol className="grid gap-9 md:grid-cols-4 md:gap-6">
             {steps.map((step, index) => (
-              <li key={step.number} className="relative pl-20 md:pl-0">
+              <li key={step.number} className="relative">
                 <Reveal delay={index * 90}>
-                  <div className="absolute top-0 left-0 flex size-14 items-center justify-center rounded-full border border-sky bg-card font-display text-lg text-blue italic shadow-soft md:relative md:mb-8">
-                    {step.number}
+                  <div className="flex items-start gap-5 md:block">
+                    <div className="relative z-10 flex size-14 shrink-0 items-center justify-center rounded-full border border-sky bg-card font-display text-lg text-blue italic shadow-soft md:mb-8">
+                      {step.number}
+                    </div>
+                    <div className="min-w-0 pt-1.5 md:pt-0">
+                      <h3 className="text-xl leading-6 font-medium text-navy">{step.title}</h3>
+                      <p className="mt-3 text-sm leading-6 text-muted-foreground md:max-w-[250px]">
+                        {step.text}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="pt-2 text-xl leading-6 font-medium text-navy md:pt-0">
-                    {step.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground md:max-w-[250px]">
-                    {step.text}
-                  </p>
                 </Reveal>
               </li>
             ))}

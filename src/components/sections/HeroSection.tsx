@@ -12,6 +12,30 @@ const assurances = [
   "Site rápido e responsivo",
 ];
 
+const tickerItems = ["Sites", "Landing pages", "Identidade visual"];
+
+function HeroTicker() {
+  return (
+    <div className="mb-7">
+      <p className="sr-only">Sites, landing pages e identidade visual</p>
+      <div className="hero-ticker overflow-hidden" aria-hidden="true">
+        <div className="hero-ticker-track flex w-max text-[0.66rem] font-semibold tracking-[0.2em] text-blue uppercase sm:text-xs">
+          {[0, 1, 2, 3].map((copy) => (
+            <ul key={copy} className="flex shrink-0 items-center">
+              {tickerItems.map((item) => (
+                <li key={item} className="flex items-center whitespace-nowrap">
+                  <span>{item}</span>
+                  <span className="mx-4 text-sky">•</span>
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function HeroSection() {
   return (
     <section
@@ -28,12 +52,9 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-5 sm:px-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
-        <div>
+        <div className="min-w-0">
           <Reveal>
-            <p className="mb-7 text-[0.66rem] font-semibold tracking-[0.2em] text-blue uppercase sm:text-xs">
-              Sites <span className="mx-2 text-sky">•</span> Landing pages{" "}
-              <span className="mx-2 text-sky">•</span> Identidade visual
-            </p>
+            <HeroTicker />
             <h1 className="max-w-3xl text-balance font-display text-[2.75rem] leading-[1.04] font-medium tracking-[-0.045em] text-navy sm:text-6xl lg:text-[4.15rem] xl:text-[4.65rem]">
               Seu negócio merece um <em className="font-normal text-blue">site</em> que trabalha por
               você.
