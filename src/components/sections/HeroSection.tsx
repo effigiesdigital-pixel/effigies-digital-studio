@@ -128,7 +128,7 @@ export function HeroSection() {
             <MirrorMark
               animated
               decorative={false}
-              className="mirror-float absolute top-[52%] left-1/2 h-[72%] w-auto -translate-x-1/2 -translate-y-1/2"
+              className="mirror-float absolute top-[42%] left-1/2 h-[52%] w-auto -translate-x-1/2 -translate-y-1/2 md:top-[52%] md:h-[72%]"
             />
             <div className="absolute right-8 bottom-8 left-8 flex items-end justify-between gap-4 border-t border-navy/15 pt-5">
               <p className="max-w-[190px] font-display text-xl leading-6 text-navy">
