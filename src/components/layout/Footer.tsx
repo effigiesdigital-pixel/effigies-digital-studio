@@ -1,7 +1,13 @@
 import { ArrowUpRight } from "lucide-react";
 
 import { Logo } from "@/components/brand/Logo";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import {
+  CONTACT_EMAIL,
+  CONTACT_INSTAGRAM_HANDLE,
+  CONTACT_INSTAGRAM_URL,
+  CONTACT_WHATSAPP_LABEL,
+  CONTACT_WHATSAPP_URL,
+} from "@/lib/contact";
 
 const navigation = [
   { label: "Serviços", href: "#servicos" },
@@ -48,15 +54,35 @@ export function Footer() {
               Contato
             </h2>
             <p className="mt-5 text-sm leading-6 text-on-dark-muted">
-              Conte sua ideia. A conversa começa por e-mail.
+              Conte sua ideia. Fale por e-mail, WhatsApp ou Instagram.
             </p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-4 inline-flex max-w-full items-center gap-2 text-sm break-all text-on-dark underline decoration-sky/60 underline-offset-4 transition-colors hover:text-sky"
-            >
-              {CONTACT_EMAIL}
-              <ArrowUpRight className="shrink-0" aria-hidden="true" />
-            </a>
+            <div className="mt-4 flex flex-col items-start gap-3">
+              <a
+                href={`mailto:${CONTACT_EMAIL}`}
+                className="inline-flex max-w-full items-center gap-2 text-sm break-all text-on-dark underline decoration-sky/60 underline-offset-4 transition-colors hover:text-sky"
+              >
+                {CONTACT_EMAIL}
+                <ArrowUpRight className="shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href={CONTACT_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex max-w-full items-center gap-2 text-sm break-all text-on-dark underline decoration-sky/60 underline-offset-4 transition-colors hover:text-sky"
+              >
+                {CONTACT_WHATSAPP_LABEL}
+                <ArrowUpRight className="shrink-0" aria-hidden="true" />
+              </a>
+              <a
+                href={CONTACT_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex max-w-full items-center gap-2 text-sm break-all text-on-dark underline decoration-sky/60 underline-offset-4 transition-colors hover:text-sky"
+              >
+                {CONTACT_INSTAGRAM_HANDLE}
+                <ArrowUpRight className="shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

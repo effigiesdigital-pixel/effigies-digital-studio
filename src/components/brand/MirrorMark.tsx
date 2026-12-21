@@ -52,8 +52,16 @@ export function MirrorMark({
     >
       <defs>
         <linearGradient id={gradId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="var(--blue)" stopOpacity={variant === "white" ? 0.55 : 0.34} />
-          <stop offset="1" stopColor="var(--blue)" stopOpacity={variant === "white" ? 0.12 : 0.05} />
+          <stop
+            offset="0"
+            stopColor="var(--blue)"
+            stopOpacity={variant === "white" ? 0.55 : 0.34}
+          />
+          <stop
+            offset="1"
+            stopColor="var(--blue)"
+            stopOpacity={variant === "white" ? 0.12 : 0.05}
+          />
         </linearGradient>
         <clipPath id={clipId}>
           <ellipse cx="209" cy="287" rx="150" ry="198" />

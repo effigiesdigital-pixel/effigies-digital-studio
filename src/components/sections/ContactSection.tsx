@@ -1,4 +1,4 @@
-import { ArrowUpRight, Mail, Send } from "lucide-react";
+import { ArrowUpRight, Instagram, Mail, MessageCircle, Send } from "lucide-react";
 import { useState, type FormEvent } from "react";
 
 import { Reveal } from "@/components/Reveal";
@@ -6,7 +6,14 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { buildContactMailto, CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/contact";
+import {
+  buildContactMailto,
+  CONTACT_EMAIL,
+  CONTACT_INSTAGRAM_HANDLE,
+  CONTACT_INSTAGRAM_URL,
+  CONTACT_MAILTO,
+  CONTACT_WHATSAPP_URL,
+} from "@/lib/contact";
 import { cn } from "@/lib/utils";
 
 export function ContactSection() {
@@ -72,8 +79,43 @@ export function ContactSection() {
             >
               {CONTACT_EMAIL}
             </a>
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a
+                href={CONTACT_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                  "w-full border-sky/60 text-on-dark hover:border-sky hover:bg-on-dark/10 hover:text-on-dark sm:w-auto",
+                )}
+              >
+                <MessageCircle aria-hidden="true" />
+                Chamar no WhatsApp
+              </a>
+              <a
+                href={CONTACT_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonVariants({ variant: "outline", size: "sm" }),
+                  "w-full border-sky/60 text-on-dark hover:border-sky hover:bg-on-dark/10 hover:text-on-dark sm:w-auto",
+                )}
+              >
+                <Instagram aria-hidden="true" />
+                Instagram {CONTACT_INSTAGRAM_HANDLE}
+              </a>
+            </div>
             <p className="mt-8 text-sm text-on-dark-muted">
-              ou chame no direct do nosso Instagram.
+              ou chame no direct do nosso{" "}
+              <a
+                href={CONTACT_INSTAGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-on-dark underline decoration-sky/50 underline-offset-4 transition-colors hover:text-sky"
+              >
+                Instagram
+              </a>
+              .
             </p>
           </div>
         </Reveal>

@@ -144,7 +144,10 @@ export function DomainRegistrationSection() {
                     </div>
                     <ul className="mt-6 space-y-4">
                       {group.items.map((item) => (
-                        <li key={item} className="flex items-start gap-3 text-sm leading-6 text-muted-foreground">
+                        <li
+                          key={item}
+                          className="flex items-start gap-3 text-sm leading-6 text-muted-foreground"
+                        >
                           <Check
                             className="mt-1 size-4 shrink-0 text-blue"
                             strokeWidth={2}
